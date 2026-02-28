@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Generator App</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 10px;
+    max-width: 500px;
+    margin: auto;
+}
+
+input, select, button {
+    font-size: 18px;
+    padding: 10px;
+    margin: 5px 0;
+    width: 80%;
+    max-width: 250px;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+}
+
+#playerList li {
+    margin: 8px 0;
+}
+
+#playerList li select {
+    margin-left: 10px;
+}
+
+#playerList li button {
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+#output div {
+    font-size: 18px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>Team Generator</h1>
+
+<!-- Add Player -->
+<h2>Add Player</h2>
+<input type="text" id="playerName" placeholder="Player Name" list="playerNames">
+<datalist id="playerNames"></datalist>
+<select id="playerSkill">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3" selected>3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+</select>
+<button onclick="addPlayer()">Add Player</button>
+
+<!-- Active Roster -->
+<h2>Current Players</h2>
+<ul id="playerList"></ul>
+
+<!-- Team Settings -->
+<input type="number" id="teamSize" placeholder="Players per team" min="1">
+
+<br><br>
+<!-- Action Buttons -->
+<button onclick="generateTeams()">Generate Teams</button>
+<button onclick="shuffleTeams()">Reshuffle Teams</button>
+<button onclick="copyTeams()">Copy Teams</button>
+<button onclick="saveTeams()">Save Teams</button>
+<button onclick="loadSavedTeams()">Load Saved Teams</button>
+<button onclick="loadActiveFromPreset()">Reset Active Roster</button>
+
+<!-- Team Output -->
+<div id="output" style="margin-top:20px;"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
